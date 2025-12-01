@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+  display: flex; justify-content: center; align-items: center;
+  height: 100vh;
+  background: linear-gradient(270deg, #ff6b6b, #feca57, #48dbfb, #1dd1a1);
+  background-size: 800% 800%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.game-container {
+  text-align: center;
+  background: rgba(255,255,255,0.05);
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+  min-width: 360px;
+  color: #fff;
+}
+
+h1 { font-size: 3rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.7); margin-bottom: 20px; }
+
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.status { margin-bottom: 25px; font-size: 1.2rem; font-weight: bold; text-shadow: 1px 1px 5px rgba(0,0,0,0.5); }
+
+.grid {
+  display: grid; grid-template-columns: repeat(3, 100px); grid-gap: 20px;
+  justify-content: center; margin-bottom: 25px;
+}
+
+.cell {
+  width: 100px; height: 100px; background: rgba(255,255,255,0.1);
+  border-radius: 20px; display: flex; justify-content: center; align-items: center;
+  font-size: 3rem; cursor: pointer; transition: all 0.3s ease;
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.3), -5px -5px 15px rgba(255,255,255,0.1);
+}
+
+.cell:hover { transform: scale(1.1); background: rgba(255,255,255,0.2); }
+
+.cell.x { color: #ff6b6b; }
+.cell.o { color: #1dd1a1; }
+.cell.win { background: rgba(255,255,255,0.3); box-shadow: 0 0 20px #fff, 0 0 30px #fff inset; }
+
+button {
+  padding: 12px 30px; font-size: 1.1rem; font-weight: bold; border: none;
+  border-radius: 15px; cursor: pointer; background: #fff; color: #ff6b6b;
+  transition: all 0.3s ease; box-shadow: 5px 5px 15px rgba(0,0,0,0.3), -5px -5px 15px rgba(255,255,255,0.3);
+}
+
+button:hover { background: #ff6b6b; color: #fff; transform: scale(1.05); }
+
+@media screen and (max-width: 400px) {
+  .grid { grid-template-columns: repeat(3, 70px); grid-gap: 15px; }
+  .cell { width: 70px; height: 70px; font-size: 2rem; }
+}
